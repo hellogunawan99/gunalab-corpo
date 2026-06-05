@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 32" width="160" height="32">
+  <defs>
+    <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="2" width="28" height="28" rx="6" fill="url(#brandG)"/>
+  <g fill="none" stroke="#0A0A0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 12l8-3 8 3-8 3z"/>
+    <path d="M6 17l8 3 8-3"/>
+    <path d="M6 22l8 3 8-3"/>
+  </g>
+  <text x="40" y="22" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#F4F4F5" letter-spacing="-0.02em">Gunalab</text>
+</svg>

@@ -1,0 +1,46 @@
+# Build artifacts (will be produced inside the image, not copied in)
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Local env / secrets — never bake into an image
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# VCS & editor metadata
+.git
+.gitignore
+.gitattributes
+.github
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
+
+# Docker artifacts (don't recurse)
+Dockerfile
+Dockerfile.*
+docker-compose*.yml
+.dockerignore
+nginx.conf
+
+# Project docs / planning (not needed to run the app)
+README.md
+.trae
+docs/
+*.md
+!nginx.conf
+
+# Coverage / test reports
+coverage
+.nyc_output

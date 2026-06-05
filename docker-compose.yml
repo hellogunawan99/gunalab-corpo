@@ -1,0 +1,45 @@
+# Local development & production parity for the GunaLab SPA.
+# Usage:
+#   docker compose up --build       # build & start on http://127.0.0.1:8080
+#   docker compose down -v          # stop & remove volumes
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_SHA: ${BUILD_SHA:-dev}
+    image: gunalab:local
+    container_name: gunalab-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      APP_NAME: gunalab
+      NODE_ENV: production
+    volumes:
+      - nginx_cache:/var/cache/nginx
+      - nginx_logs:/var/log/nginx
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Drop all Linux capabilities & add only what's needed
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    mem_limit: 256m
+    cpus: 1.0
+
+volumes:
+  nginx_cache:
+  nginx_logs:
